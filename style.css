@@ -1,0 +1,1568 @@
+/* ===========================
+   RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* ===========================
+   BODY
+=========================== */
+
+body{
+
+    font-family:Arial, Helvetica, sans-serif;
+
+    background:#A53B3B;
+
+    min-height:100dvh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+
+    position:relative;
+
+    padding:20px;
+
+}
+
+/* ===========================
+   MATTE TEXTURE
+=========================== */
+
+body::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+    radial-gradient(circle at 20% 30%,rgba(255,255,255,.03),transparent 35%),
+    radial-gradient(circle at 80% 70%,rgba(255,255,255,.03),transparent 35%),
+    radial-gradient(circle,rgba(255,255,255,.02) 1px,transparent 1px);
+
+    background-size:auto,auto,8px 8px;
+
+    opacity:.55;
+
+    pointer-events:none;
+
+}
+
+/* ===========================
+   HEART CONTAINER
+=========================== */
+
+#heart-container{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:1;
+
+}
+
+/* ===========================
+   CSS HEART
+=========================== */
+
+.heart{
+
+    position:absolute;
+
+    width:18px;
+    height:18px;
+
+    background:rgba(255,255,255,.75);
+
+    transform:rotate(-45deg);
+
+    animation:pulse 3s ease-in-out infinite;
+
+}
+
+.heart::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:18px;
+    height:18px;
+
+    background:inherit;
+
+    border-radius:50%;
+
+    top:-9px;
+    left:0;
+
+}
+
+.heart::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:18px;
+    height:18px;
+
+    background:inherit;
+
+    border-radius:50%;
+
+    top:0;
+    left:9px;
+
+}
+
+@keyframes pulse{
+
+    0%{
+
+        transform:rotate(-45deg) scale(1);
+
+    }
+
+    50%{
+
+        transform:rotate(-45deg) scale(1.15);
+
+    }
+
+    100%{
+
+        transform:rotate(-45deg) scale(1);
+
+    }
+
+}
+
+/* ===========================
+   OVERLAY
+=========================== */
+
+.overlay{
+
+    position:absolute;
+
+    width:min(650px,92vw);
+
+    height:min(420px,62vh);
+
+    background:rgba(165,59,59,.50);
+
+    backdrop-filter:blur(8px);
+
+    border-radius:32px;
+
+    z-index:2;
+
+}
+
+/* ===========================
+   CONTENT
+=========================== */
+
+.content{
+
+    position:relative;
+
+    z-index:5;
+
+    width:min(92%,650px);
+
+    text-align:center;
+
+    color:#FFFCEF;
+
+    padding:30px;
+
+    filter:drop-shadow(0 8px 20px rgba(0,0,0,.22));
+
+}
+
+.content::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-35px;
+
+    background:radial-gradient(
+
+        circle,
+
+        rgba(165,59,59,.55) 0%,
+
+        rgba(165,59,59,.35) 50%,
+
+        rgba(165,59,59,.10) 80%,
+
+        transparent 100%
+
+    );
+
+    filter:blur(25px);
+
+    z-index:-1;
+
+}
+
+/* ===========================
+   TITLE
+=========================== */
+
+.content h1{
+
+    font-family:'Sacramento',cursive;
+
+    font-size:clamp(3rem,10vw,5.8rem);
+
+    line-height:1.1;
+
+    color:#FFFCEF;
+
+    margin-bottom:18px;
+
+    text-shadow:
+        0 4px 12px rgba(0,0,0,.35),
+        0 0 15px rgba(255,255,255,.15);
+
+}
+
+/* ===========================
+   SUBTITLE
+=========================== */
+
+.content p{
+
+    font-size:clamp(1rem,4vw,1.4rem);
+
+    font-weight:500;
+
+    color:#FFFCEF;
+
+    line-height:1.6;
+
+    margin-bottom:40px;
+
+    text-shadow:0 2px 6px rgba(0,0,0,.30);
+
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+.buttons{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:18px;
+
+    flex-wrap:wrap;
+
+}
+
+button{
+
+    width:min(220px,80vw);
+
+    height:58px;
+
+    border-radius:999px;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:all .35s ease;
+
+}
+
+/* ===========================
+   YES BUTTON
+=========================== */
+
+#yesBtn{
+
+    background:#FFFCEF;
+
+    color:#A53B3B;
+
+    border:none;
+
+    animation:glow 2.5s ease-in-out infinite;
+
+}
+
+
+
+#yesBtn:hover{
+
+    transform:translateY(-5px) scale(1.05);
+
+    box-shadow:
+
+        0 0 22px rgba(255,255,255,.65),
+
+        0 0 45px rgba(255,255,255,.35);
+
+}
+
+/* ===========================
+   CAKE BUTTON
+=========================== */
+
+#cakeBtn{
+
+    background:#FFFCEF;
+
+    color:#A53B3B;
+
+    border:none;
+
+    width:min(220px,80vw);
+
+    height:58px;
+
+    border-radius:50px;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    animation:glow 2.5s ease-in-out infinite;
+
+    transition:all .35s ease;
+
+}
+
+#cakeBtn:hover{
+
+    transform:translateY(-5px) scale(1.05);
+
+    box-shadow:
+        0 0 22px rgba(255,255,255,.65),
+        0 0 45px rgba(255,255,255,.35);
+
+}
+
+/* ===========================
+   NO BUTTON
+=========================== */
+
+#noBtn{
+
+    background:transparent;
+
+    border:2px solid #FFFCEF;
+
+    color:#FFFCEF;
+
+}
+
+#noBtn:hover{
+
+    background:#FFFCEF;
+
+    color:#A53B3B;
+
+}
+
+/* ===========================
+   GLOW
+=========================== */
+
+@keyframes glow{
+
+    0%{
+
+        box-shadow:0 0 10px rgba(255,255,255,.25);
+
+    }
+
+    50%{
+
+        box-shadow:0 0 22px rgba(255,255,255,.60);
+
+    }
+
+    100%{
+
+        box-shadow:0 0 10px rgba(255,255,255,.25);
+
+    }
+
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media (max-width:768px){
+
+    .overlay{
+
+        width:94vw;
+
+        height:58vh;
+
+    }
+
+    .content{
+
+        padding:20px;
+
+    }
+
+    .buttons{
+
+        flex-direction:column;
+
+        gap:16px;
+
+    }
+
+    button{
+
+        width:85%;
+
+        max-width:260px;
+
+    }
+
+}
+/* ==========================================
+   PAGES
+========================================== */
+
+section{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    transition:
+    opacity .9s ease,
+    transform .9s ease;
+
+}
+
+/* Intro */
+
+#page1{
+
+    opacity:1;
+
+    transform:scale(1);
+
+    pointer-events:auto;
+
+}
+
+/* Cake */
+
+#page2{
+
+    opacity:0;
+
+    transform:scale(1.08);
+
+    pointer-events:none;
+
+}
+
+/* Visible */
+
+.show{
+
+    opacity:1 !important;
+
+    transform:scale(1) !important;
+
+    pointer-events:auto !important;
+
+}
+
+/* Hidden */
+
+.hide{
+
+    opacity:0 !important;
+
+    transform:scale(.92) !important;
+
+    pointer-events:none !important;
+
+}
+
+
+/* Intro */
+
+#page1{
+
+    opacity:1;
+
+    transform:scale(1);
+
+    pointer-events:auto;
+
+}
+
+/* Cake */
+
+#page2{
+
+    opacity:0;
+
+    transform:scale(1.08);
+
+    pointer-events:none;
+
+}
+
+/* Visible */
+
+.show{
+
+    opacity:1 !important;
+
+    transform:scale(1) !important;
+
+    pointer-events:auto !important;
+
+}
+
+/* Hidden */
+
+.hide{
+
+    opacity:0 !important;
+
+    transform:scale(.92) !important;
+
+    pointer-events:none !important;
+
+}
+@keyframes floatUp{
+
+    0%{
+
+        transform:translateY(0) rotate(-45deg);
+
+    }
+
+    100%{
+
+        transform:translateY(-80px) rotate(-45deg);
+
+    }
+
+}
+
+.floatHeart{
+
+    animation:floatUp 1.3s ease forwards;
+
+}
+.confetti{
+
+    position:fixed;
+
+    width:12px;
+
+    height:12px;
+
+    background:white;
+
+    transform:rotate(-45deg);
+
+    pointer-events:none;
+
+    z-index:1000;
+
+    animation:explode 1.2s ease-out forwards;
+
+}
+
+.confetti::before,
+.confetti::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:12px;
+
+    height:12px;
+
+    background:inherit;
+
+    border-radius:50%;
+
+}
+
+.confetti::before{
+
+    top:-6px;
+    left:0;
+
+}
+
+.confetti::after{
+
+    left:6px;
+    top:0;
+
+}
+
+@keyframes explode{
+
+    0%{
+
+        opacity:1;
+        transform:translate(0,0) rotate(-45deg) scale(1);
+
+    }
+
+    100%{
+
+        opacity:0;
+        transform:
+        translate(var(--x),var(--y))
+        rotate(360deg)
+        scale(.2);
+
+    }
+
+}
+#page3{
+
+    opacity:0;
+
+    transform:scale(1.08);
+
+    pointer-events:none;
+
+}
+#page4{
+
+    opacity:0;
+
+    transform:scale(1.08);
+
+    pointer-events:none;
+
+}
+
+/* ===========================
+   COUNTDOWN
+=========================== */
+
+#countdown{
+
+    display:none;
+
+    opacity:0;
+
+    font-family:'Sacramento', cursive;
+
+    font-size:clamp(7rem,18vw,11rem);
+
+    color:white;
+
+    text-align:center;
+
+}
+
+
+/* Birthday text */
+
+/* ===========================
+   PAGE 3 TEXTS
+=========================== */
+
+/* =====================================================
+   PAGE 3 TEXTS
+===================================================== */
+
+#instructionText,
+#countdown,
+#cutInstruction,
+#birthdayText{
+
+    position:absolute;
+
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    width:90%;
+
+    text-align:center;
+
+    color:#FFFCEF;
+
+    font-family:'Sacramento',cursive;
+
+    z-index:100;
+
+    display:none;
+
+    opacity:0;
+
+    text-shadow:
+        -2px -2px 0 #000,
+         2px -2px 0 #000,
+        -2px  2px 0 #000,
+         2px  2px 0 #000;
+}
+
+/* Blow candle */
+
+#instructionText{
+
+    top:32%;
+
+    font-size:clamp(2.2rem,5vw,3.8rem);
+
+}
+
+/* Countdown */
+
+#countdown{
+
+    top:32%;
+
+    font-size:clamp(7rem,18vw,11rem);
+
+}
+
+/* Cut instruction */
+
+#cutInstruction{
+
+    top:32%;
+
+    font-size:clamp(2.2rem,5vw,3.8rem);
+
+}
+
+/* Birthday */
+
+#birthdayText{
+
+    top:50%;
+
+    font-size:clamp(3rem,8vw,5rem);
+
+}
+
+/* =====================================================
+   MESSAGE ANIMATION
+===================================================== */
+
+.showMessage{
+
+    display:block !important;
+
+    animation:messageFade 2s forwards;
+
+}
+
+@keyframes messageFade{
+
+    0%{
+
+        opacity:0;
+
+        transform:translate(-50%,-50%) scale(.6);
+
+    }
+
+    40%{
+
+        opacity:1;
+
+        transform:translate(-50%,-50%) scale(1.08);
+
+    }
+
+    70%{
+
+        opacity:1;
+
+        transform:translate(-50%,-50%) scale(1);
+
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:translate(-50%,-50%) scale(1);
+
+    }
+
+}
+
+/* =====================================================
+   COUNTDOWN
+===================================================== */
+
+.zoomIn{
+
+    display:block !important;
+
+    animation:zoomNumber .8s forwards;
+
+}
+
+@keyframes zoomNumber{
+
+    0%{
+
+        opacity:0;
+
+        transform:translate(-50%,-50%) scale(.2);
+
+    }
+
+    40%{
+
+        opacity:1;
+
+        transform:translate(-50%,-50%) scale(1.35);
+
+    }
+
+    70%{
+
+        transform:translate(-50%,-50%) scale(.95);
+
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:translate(-50%,-50%) scale(.4);
+
+    }
+
+}
+
+/* =====================================================
+   BIRTHDAY TEXT
+===================================================== */
+
+.showBirthday{
+
+    display:block !important;
+
+    animation:birthdayAppear 1.2s forwards;
+
+}
+
+@keyframes birthdayAppear{
+
+    from{
+
+        opacity:0;
+
+        transform:translate(-50%,-40%) scale(.8);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translate(-50%,-50%) scale(1);
+
+    }
+
+}
+
+/* =====================================================
+   BALLOONS
+===================================================== */
+
+#balloonContainer{
+
+    position:absolute;
+
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+    z-index:3;
+
+}
+
+.balloon{
+
+    position:absolute;
+
+    width:60px;
+
+    height:75px;
+
+    border-radius:50% 50% 45% 45%;
+
+    bottom:-120px;
+
+    box-shadow:
+        inset -8px -8px 18px rgba(0,0,0,.15),
+        inset 8px 8px 15px rgba(255,255,255,.25);
+
+    animation:
+        riseUp forwards,
+        sway 3.5s ease-in-out infinite;
+
+}
+
+/* Balloon shine */
+
+.balloon::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:14px;
+
+    height:22px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.55);
+
+    top:15px;
+
+    left:12px;
+
+    transform:rotate(-20deg);
+
+}
+
+/* Balloon knot */
+
+.balloon::after{
+
+    content:"▼";
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:-12px;
+
+    transform:translateX(-50%);
+
+    font-size:12px;
+
+    color:inherit;
+
+}
+
+@keyframes riseUp{
+
+    from{
+
+        bottom:-120px;
+
+    }
+
+    to{
+
+        bottom:var(--stop);
+
+    }
+
+}
+
+@keyframes sway{
+
+    0%{
+
+        transform:translateX(0);
+
+    }
+
+    50%{
+
+        transform:translateX(8px);
+
+    }
+
+    100%{
+
+        transform:translateX(0);
+
+    }
+
+}
+
+.ribbon{
+
+    position:absolute;
+
+    width:2px;
+
+    height:60px;
+
+    background:white;
+
+    left:50%;
+
+    top:72px;
+
+}
+
+.candy{
+
+    position:absolute;
+
+    width:16px;
+
+    height:12px;
+
+    background:#FFFCEF;
+
+    border-radius:4px;
+
+    left:50%;
+
+    top:132px;
+
+    transform:translateX(-50%);
+
+    box-shadow:0 0 8px rgba(255,255,255,.5);
+
+}
+
+.candy::before,
+.candy::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:8px;
+
+    height:8px;
+
+    border:2px solid #FFFCEF;
+
+    border-radius:50%;
+
+    top:1px;
+
+}
+
+.candy::before{
+
+    left:-6px;
+
+}
+
+.candy::after{
+
+    right:-6px;
+
+}
+/* ===========================
+   BALLOON POP
+=========================== */
+
+.pop{
+
+    animation:balloonPop .45s forwards;
+
+}
+
+@keyframes balloonPop{
+
+    0%{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+    60%{
+
+        transform:scale(1.35);
+
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:scale(0);
+
+    }
+
+}
+
+/* =====================================================
+   CAKE
+===================================================== */
+
+#cake{
+
+    position:relative;
+
+    z-index:5;
+
+    width:220px;
+
+    margin:40px auto;
+
+    opacity:0;
+
+    transform:translateY(250px);
+
+    transition:1s ease;
+
+}
+
+.showCake{
+
+    opacity:1 !important;
+
+    transform:translateY(0) !important;
+
+}
+
+/* Cake */
+
+.cake-top{
+
+    width:220px;
+
+    height:28px;
+
+    background:white;
+
+    border-radius:18px;
+
+    margin-bottom:-5px;
+
+}
+
+/*.cake-left,
+.cake-right{
+
+    position:absolute;
+
+    width:110px;
+
+    height:120px;
+
+    background:#f7c8d0;
+
+    transition:0.8s;
+
+}
+
+.cake-left{
+
+    left:0;
+
+    border-radius:0 0 0 18px;
+
+}
+
+.cake-right{
+
+    right:0;
+
+    border-radius:0 0 18px 0;
+
+}*/
+.cake-body{
+
+    position:relative;
+
+    width:220px;
+
+    height:120px;
+
+    background:#f7c8d0;
+
+    border-radius:0 0 18px 18px;
+
+    overflow:visible;
+
+}
+/* ===========================
+   CAKE SLICE
+=========================== */
+
+.cake-slice{
+
+    position:absolute;
+
+    right:18px;
+
+    top:10px;
+
+    width:42px;
+
+    height:100px;
+
+    background:#f7c8d0;
+
+    border-left:2px solid rgba(255,255,255,.6);
+
+    border-radius:0 0 12px 0;
+
+    transition:.7s ease;
+
+    z-index:10;
+
+}
+
+.sliceOut{
+
+    transform:
+        translate(35px,18px)
+        rotate(12deg);
+
+}
+/* =====================================================
+   SINGLE CANDLE
+===================================================== */
+.candles{
+
+    position:absolute;
+
+    top:0;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:0;
+
+    height:0;
+
+    z-index:20;
+
+}
+
+.candle{
+
+    position:absolute;
+
+    left:50%;
+
+    top:-45px;
+
+    transform:translateX(-50%);
+
+    width:12px;
+
+    height:45px;
+
+    background:#FFD93D;
+
+    border-radius:3px;
+
+    z-index:5;
+
+}
+
+.flame{
+
+    position:absolute;
+
+    width:20px;
+
+    height:20px;
+
+    background:red;
+
+    border-radius:50%;
+
+    top:-22px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    z-index:9999;
+
+}
+.flame::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:8px;
+
+    height:12px;
+
+    left:4px;
+
+    top:5px;
+
+    background:#fff7c2;
+
+    border-radius:50% 50% 50% 0;
+
+}
+@keyframes flicker{
+
+    from{
+
+        transform:translateX(-50%) scale(1);
+
+    }
+
+    to{
+
+        transform:translateX(-50%) scale(1.12);
+
+    }
+
+}
+
+.smoke{
+
+    position:absolute;
+
+    left:50%;
+
+    top:-18px;
+
+    width:10px;
+
+    height:10px;
+
+    border-radius:50%;
+
+    background:rgba(220,220,220,.8);
+
+    opacity:0;
+
+    transform:translateX(-50%);
+
+}
+
+.showSmoke{
+
+    animation:smokeRise 1.5s forwards;
+
+}
+
+@keyframes smokeRise{
+
+    0%{
+
+        opacity:0;
+
+        transform:translate(-50%,0) scale(.5);
+
+    }
+
+    20%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:translate(-50%,-35px) scale(2);
+
+    }
+
+}
+/* ===========================
+   FINAL BLUR
+=========================== */
+
+.blurScene{
+
+    filter:blur(8px);
+
+    opacity:.35;
+
+    transition:1s;
+
+}
+.showSmoke{
+
+    animation:smokeRise 1.5s forwards;
+
+}
+
+@keyframes smokeRise{
+
+    0%{
+
+        opacity:0;
+
+        transform:translate(-50%,0) scale(.5);
+
+    }
+
+    20%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:translate(-50%,-35px) scale(2);
+
+    }
+
+}
+.giftTitle{
+
+    font-family:'Sacramento',cursive;
+
+    font-size:clamp(3rem,8vw,5rem);
+
+    color:#FFFCEF;
+
+    margin-bottom:25px;
+
+    text-align:center;
+
+}
+
+.giftMessage{
+
+    font-size:clamp(1rem,2.5vw,1.4rem);
+
+    color:white;
+
+    line-height:1.8;
+
+    text-align:center;
+
+    max-width:800px;
+
+    max-height:70vh;
+
+    overflow-y:auto;
+
+}
+/* ==========================================
+   PAGE 4 MESSAGE FIX
+========================================== */
+
+#page4{
+
+    overflow-y:auto;
+
+    align-items:flex-start;
+
+}
+
+
+#page4 .content{
+
+    padding-top:8vh;
+
+    min-height:100vh;
+
+    justify-content:flex-start;
+
+}
+
+
+
+/* Heading */
+
+.giftTitle{
+
+    font-family:'Sacramento',cursive;
+
+    font-size:clamp(2.5rem,7vw,4rem);
+
+    color:#FFFCEF;
+
+    text-align:center;
+
+    width:90%;
+
+    margin:20px auto 25px;
+
+    line-height:1.2;
+
+}
+
+
+
+/* Message */
+
+.giftMessage{
+
+    font-size:clamp(1rem,2.5vw,1.35rem);
+
+    color:white;
+
+    line-height:1.7;
+
+    text-align:center;
+
+    max-width:850px;
+
+    width:90%;
+
+    margin:auto;
+
+    padding-bottom:50px;
+
+}
+#page4{
+    overflow-y:auto;
+    scrollbar-width:none; /* Firefox */
+}
+
+#page4::-webkit-scrollbar{
+    display:none; /* Chrome, Edge, Safari */
+}
